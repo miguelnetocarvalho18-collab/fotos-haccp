@@ -1,0 +1,22 @@
+{
+  "name": "HACCP do mês – Bartolomeu",
+  "short_name": "HACCP",
+  "start_url": "./bartolomeu-haccp.html",
+  "scope": "./bartolomeu-haccp.html",
+  "display": "standalone",
+  "background_color": "#1f4d3a",
+  "theme_color": "#1f4d3a",
+  "icons": [
+    {
+      "src": "bartolomeu-haccp.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "bartolomeu-haccp-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -84,7 +84,7 @@
   async function abrir() {
     $('titulo').textContent = 'A abrir "Baixas ' + mesAtual + '"…';
     try {
-      const r = await fetch(urlApp + '?ir=mes&token=' + encodeURIComponent(token));
+      const r = await fetch(urlApp + '?ir=mes&f=cucina-baixas&token=' + encodeURIComponent(token));
       const res = await r.json();
       if (res.ok) { location.replace(res.url); return; }
       if (res.erro === 'token') { mostrarConfig(); alert('Código secreto errado.'); return; }
