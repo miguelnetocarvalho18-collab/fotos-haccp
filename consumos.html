@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consumos do mês</title>
+  <link rel="icon" href="consumos.png" type="image/png">
+  <style>
+    body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #c76228; color: #fff;
+           min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; }
+    .caixa { max-width: 440px; padding: 24px; }
+    img { width: 96px; height: 96px; border-radius: 22px; }
+    h1 { font-size: 22px; margin: 16px 0 8px; }
+    p { font-size: 17px; line-height: 1.5; margin: 8px 0; }
+    input { width: 100%; box-sizing: border-box; font-size: 15px; padding: 12px; border-radius: 10px;
+            border: none; margin: 6px 0 12px; }
+    button, a.btn { display: inline-block; font-size: 16px; padding: 14px 22px; border-radius: 999px; border: none;
+             background: #fff; color: #c76228; font-weight: 600; text-decoration: none; cursor: pointer; margin: 6px; }
+    #config { display: none; text-align: left; }
+  </style>
+</head>
+<body>
+  <div class="caixa">
+    <img src="consumos.png" alt="">
+    <h1 id="titulo">A abrir os consumos do mês…</h1>
+    <p id="msg"></p>
+    <div id="acoes"></div>
+
+    <div id="config">
+      <p><b>Configuração (só uma vez neste browser)</b></p>
+      URL da aplicação Web do Apps Script (termina em /exec):
+      <input id="urlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+      Código secreto:
+      <input id="tokenInput" type="text" autocomplete="off">
+      <button id="guardar">Guardar e abrir</button>
+    </div>
+  </div>
+
+<script>
+  const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  const $ = id => document.getElementById(id);
+  const mesAtual = MESES[new Date().getMonth()];
+
+  // Também aceita a configuração no próprio link: consumos.html#u=URL&t=CODIGO
+  const hash = new URLSearchParams(location.hash.slice(1));
+  let urlApp = hash.get('u'), token = hash.get('t');
+  try {
+    if (urlApp && token) { localStorage.setItem('fotosHaccpUrl', urlApp); localStorage.setItem('fotosHaccpToken', token); }
+    urlApp = urlApp || localStorage.getItem('fotosHaccpUrl');
+    token = token || localStorage.getItem('fotosHaccpToken');
+  } catch (e) {}
+
+  function pesquisaDrive() {
+    return 'https://drive.google.com/drive/search?q=' + encodeURIComponent('Baixas ' + mesAtual);
+  }
+
+  function falhar(texto) {
+    $('titulo').textContent = 'Não consegui abrir diretamente';
+    $('msg').textContent = texto;
+    $('acoes').innerHTML = '<a class="btn" href="' + pesquisaDrive() + '">Procurar "Baixas ' + mesAtual + '" no Drive</a>' +
+                           '<button id="reconf">Configurar</button>';
+    $('reconf').onclick = mostrarConfig;
+  }
+
+  function mostrarConfig() {
+    $('titulo').textContent = 'Consumos do mês';
+    $('msg').textContent = ''; $('acoes').innerHTML = '';
+    $('urlInput').value = urlApp || ''; $('tokenInput').value = token || '';
+    $('config').style.display = 'block';
+  }
+
+  $('guardar').onclick = () => {
+    const u = $('urlInput').value.trim(), t = $('tokenInput').value.trim();
+    if (!/^https:\/\/script\.google\.com\/.+\/exec/.test(u) || !t) { alert('Preenche o URL (/exec) e o código.'); return; }
+    urlApp = u; token = t;
+    try { localStorage.setItem('fotosHaccpUrl', u); localStorage.setItem('fotosHaccpToken', t); } catch (e) {}
+    $('config').style.display = 'none';
+    abrir();
+  };
+
+  async function abrir() {
+    $('titulo').textContent = 'A abrir "Baixas ' + mesAtual + '"…';
+    try {
+      const r = await fetch(urlApp + '?ir=mes&token=' + encodeURIComponent(token));
+      const res = await r.json();
+      if (res.ok) { location.replace(res.url); return; }
+      if (res.erro === 'token') { mostrarConfig(); alert('Código secreto errado.'); return; }
+      if (res.erro === 'nao_encontrada') {
+        falhar('Ainda não existe a folha "Baixas ' + res.mes + '" na pasta Consumos PA + STAFF.');
+        return;
+      }
+      falhar('Erro: ' + res.erro);
+    } catch (e) {
+      falhar('Sem ligação ao servidor (' + e.message + ').');
+    }
+  }
+
+  if (!urlApp || !token) mostrarConfig(); else abrir();
+</script>
+</body>
+</html>
