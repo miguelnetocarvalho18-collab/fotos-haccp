@@ -1,0 +1,22 @@
+{
+  "name": "Consumos do mês",
+  "short_name": "Consumos",
+  "start_url": "./consumos.html",
+  "scope": "./consumos.html",
+  "display": "standalone",
+  "background_color": "#c76228",
+  "theme_color": "#c76228",
+  "icons": [
+    {
+      "src": "consumos.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "consumos-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
