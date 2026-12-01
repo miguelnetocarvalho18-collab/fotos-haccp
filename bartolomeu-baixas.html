@@ -48,9 +48,9 @@
   const hash = new URLSearchParams(location.hash.slice(1));
   let urlApp = hash.get('u'), token = hash.get('t');
   try {
-    if (urlApp && token) { localStorage.setItem('fotosHaccpUrl', urlApp); localStorage.setItem('fotosHaccpToken', token); }
-    urlApp = urlApp || localStorage.getItem('fotosHaccpUrl');
-    token = token || localStorage.getItem('fotosHaccpToken');
+    if (urlApp && token) { localStorage.setItem('bartolomeuUrl', urlApp); localStorage.setItem('bartolomeuToken', token); }
+    urlApp = urlApp || localStorage.getItem('bartolomeuUrl');
+    token = token || localStorage.getItem('bartolomeuToken');
   } catch (e) {}
 
   function pesquisaDrive() {
@@ -76,7 +76,7 @@
     const u = $('urlInput').value.trim(), t = $('tokenInput').value.trim();
     if (!/^https:\/\/script\.google\.com\/.+\/exec/.test(u) || !t) { alert('Preenche o URL (/exec) e o código.'); return; }
     urlApp = u; token = t;
-    try { localStorage.setItem('fotosHaccpUrl', u); localStorage.setItem('fotosHaccpToken', t); } catch (e) {}
+    try { localStorage.setItem('bartolomeuUrl', u); localStorage.setItem('bartolomeuToken', t); } catch (e) {}
     $('config').style.display = 'none';
     abrir();
   };
