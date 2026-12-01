@@ -98,7 +98,14 @@
     }
   }
 
-  if (!urlApp || !token) mostrarConfig(); else abrir();
+  if (hash.get('u') && hash.get('t')) {
+    // Veio de um QR/link de configuração: não abre a folha, para dar tempo de adicionar ao ecrã inicial.
+    history.replaceState(null, '', location.pathname);
+    $('titulo').textContent = '✔ Configurado';
+    $('msg').innerHTML = 'Agora adiciona esta página ao ecrã inicial:<br><b>⋮ › Adicionar ao ecrã principal</b>.<br><br>Depois disso, o ícone abre sempre a folha do mês.';
+    $('acoes').innerHTML = '<button id="abrirJa">Abrir a folha agora</button>';
+    $('abrirJa').onclick = abrir;
+  } else if (!urlApp || !token) mostrarConfig(); else abrir();
 </script>
 </body>
 </html>
