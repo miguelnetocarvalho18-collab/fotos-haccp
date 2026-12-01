@@ -81,12 +81,27 @@
     abrir();
   };
 
+
+  // No Android, abre a folha na app Google Sheets (se não conseguir, fica no browser).
+  function irParaFolha(url, nome) {
+    const m = url.match(/\/spreadsheets\/d\/([^\/?#]+)/);
+    if (!/Android/i.test(navigator.userAgent) || !m) { location.replace(url); return; }
+    const intent = 'intent://docs.google.com/spreadsheets/d/' + m[1] + '/edit' +
+      '#Intent;scheme=https;package=com.google.android.apps.docs.editors.sheets;' +
+      'S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+    $('titulo').textContent = nome || 'Folha do mês';
+    $('msg').textContent = 'A abrir na app Sheets…';
+    $('acoes').innerHTML = '<a class="btn" href="' + intent + '">Abrir no Sheets</a>' +
+                           '<a class="btn" href="' + url + '">Abrir no browser</a>';
+    location.href = intent;
+  }
+
   async function abrir() {
     $('titulo').textContent = 'A abrir "Baixas ' + mesAtual + '"…';
     try {
       const r = await fetch(urlApp + '?ir=mes&f=bartolomeu-baixas&token=' + encodeURIComponent(token));
       const res = await r.json();
-      if (res.ok) { location.replace(res.url); return; }
+      if (res.ok) { irParaFolha(res.url, res.nome); return; }
       if (res.erro === 'token') { mostrarConfig(); alert('Código secreto errado.'); return; }
       if (res.erro === 'nao_encontrada') {
         falhar('Ainda não existe a folha "Baixas ' + res.mes + '".');
