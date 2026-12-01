@@ -4,9 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Baixas do mês – Bartolomeu</title>
-  <link rel="icon" href="bartolomeu-baixas.png" type="image/png">
-  <link rel="apple-touch-icon" href="bartolomeu-baixas-512.png">
-  <link rel="manifest" href="bartolomeu-baixas.webmanifest?v=3">
+  <link rel="icon" href="bartolomeu-baixas-maskable.png" sizes="512x512" type="image/png">
+  <link rel="apple-touch-icon" href="bartolomeu-baixas-maskable.png">
   <meta name="theme-color" content="#1f4d3a">
   <style>
     body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #1f4d3a; color: #fff;
@@ -105,7 +104,6 @@
     $('acoes').innerHTML = '<button id="abrirJa">Abrir a folha agora</button>';
     $('abrirJa').onclick = abrir;
   } else if (!urlApp || !token) mostrarConfig(); else abrir();
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
 </html>
