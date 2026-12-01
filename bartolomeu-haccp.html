@@ -45,8 +45,9 @@
 
   // Também aceita a configuração no próprio link: consumos.html#u=URL&t=CODIGO
   const hash = new URLSearchParams(location.hash.slice(1));
-  let urlApp = hash.get('u'), token = hash.get('t');
+  let urlApp = hash.get('u'), token = hash.get('t'), jaConfigurado = false;
   try {
+    jaConfigurado = !!(urlApp && token && localStorage.getItem('bartolomeuUrl') === urlApp && localStorage.getItem('bartolomeuToken') === token);
     if (urlApp && token) { localStorage.setItem('bartolomeuUrl', urlApp); localStorage.setItem('bartolomeuToken', token); }
     urlApp = urlApp || localStorage.getItem('bartolomeuUrl');
     token = token || localStorage.getItem('bartolomeuToken');
@@ -97,7 +98,7 @@
     }
   }
 
-  if (hash.get('u') && hash.get('t')) {
+  if (hash.get('u') && hash.get('t') && !jaConfigurado) {
     // Veio de um QR/link de configuração: não abre a folha, para dar tempo de adicionar ao ecrã inicial.
     $('titulo').textContent = '✔ Configurado';
     $('msg').innerHTML = 'Agora adiciona esta página ao ecrã inicial:<br><b>⋮ › Adicionar ao ecrã principal</b>.<br><br>Depois disso, o ícone abre sempre a folha do mês.';
